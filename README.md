@@ -1,4 +1,6 @@
 # streaming-03-analytics
+## Author: Lindsay Foster
+## Date: May 2026
 
 [![API Reference](https://img.shields.io/badge/API--Utils-datafun--streaming-purple)](https://denisecase.github.io/datafun-streaming/api/)
 [![Workflow Guide](https://img.shields.io/badge/Pro--Guide-pro--analytics--02-green)](https://denisecase.github.io/pro-analytics-02/workflow-b-apply-example-project/)
@@ -101,7 +103,7 @@ open a machine terminal in your `Repos` folder:
 
 ```bash
 # Replace username with YOUR GitHub username.
-git clone https://github.com/username/streaming-03-analytics
+git clone https://github.com/LFoster03/streaming-03-analytics
 
 cd streaming-03-analytics
 code .
