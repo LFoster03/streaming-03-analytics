@@ -232,6 +232,8 @@ To start fresh, see
 [manage topics](https://denisecase.github.io/pro-analytics-02/kafka/manage-topics/)
 to delete the topic and recreate it.
 
+## Make Techinical Modification
+
 </details>
 
 ## Notes
