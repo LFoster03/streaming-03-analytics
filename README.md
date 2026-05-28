@@ -232,7 +232,14 @@ To start fresh, see
 [manage topics](https://denisecase.github.io/pro-analytics-02/kafka/manage-topics/)
 to delete the topic and recreate it.
 
-## Make Techinical Modification
+## Phase 4: Initial Technical Modification
+
+In Phase 4, I made a small but meaningful change to the streaming consumer to extend the original case example.
+
+I enhanced the enrichment step by introducing two derived fields:
+
+- `customer_tier`: classifies customers as VIP or standard based on total order value
+- `is_international`: flags whether a transaction is domestic (USD) or international (non-USD)
 
 **1. Customer Tier Feature (Derived Field)**
 A new derived field customer_tier was added in the consumer processing step.
@@ -250,6 +257,39 @@ If the currency differs from USD, the transaction is
 marked as international. This allows for quick identification
 of cross-border activity in the dataset.
 
+These changes were implemented in the `enrich_message` function and added to the output schema via `CONSUMED_FIELDNAMES`.
+
+This modification extended the original pipeline while keeping the producer unchanged.
+
+---
+
+## Phase 5: Extended Streaming Analytics Application
+
+Building on the Phase 4 changes, I further extended the pipeline into a more complete analytics workflow.
+
+Additional enhancements included:
+
+- More expressive customer segmentation logic (VIP vs standard classification)
+- Enhanced message enrichment structure for downstream analysis
+- Improved visibility into revenue composition (domestic vs international orders)
+- Support for richer streaming statistics and aggregation
+
+---
+
+## Relationship Between Phase 4 and Phase 5
+
+Rather than treating Phase 4 and Phase 5 as separate isolated tasks, I implemented them as an iterative improvement process:
+
+- Phase 4 introduced the core derived fields
+- Phase 5 refined and expanded their analytical usefulness
+
+This reflects a realistic streaming analytics workflow where small incremental changes evolve into a full analytics model over time.
+
+
+### Insights
+The customer tier showed that 2 were returning customers and one was VIP, meaning that
+the VIP customer spends more money. The international tier showed that 2 were from the US
+and one was international (Canada).
 
 
 
