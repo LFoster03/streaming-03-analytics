@@ -234,6 +234,25 @@ to delete the topic and recreate it.
 
 ## Make Techinical Modification
 
+**1. Customer Tier Feature (Derived Field)**
+A new derived field customer_tier was added in the consumer processing step.
+This feature is calculated from existing customer attributes and
+is used to categorize customers into segments (e.g., new, returning,
+or high-value depending on the implemented logic).
+This modification improves downstream analytics by enabling
+customer segmentation directly in the streaming output.
+
+**2. International Transaction Flag**
+A new boolean feature is_international was added to identify whether
+a transaction is domestic or international. This is computed by
+comparing currency_code against the base currency (USD).
+If the currency differs from USD, the transaction is
+marked as international. This allows for quick identification
+of cross-border activity in the dataset.
+
+
+
+
 </details>
 
 ## Notes

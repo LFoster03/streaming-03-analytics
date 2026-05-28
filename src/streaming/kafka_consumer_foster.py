@@ -49,7 +49,7 @@ from dotenv import load_dotenv
 
 from streaming.core.utils import log_env_vars
 from streaming.data_engineering.derived_fields import enrich_message
-from streaming.data_validation.data_contract_case import (
+from streaming.data_validation.data_contract_foster import (
     CONSUMED_FIELDNAMES,
     SALES_REQUIRED_FIELDS,
     validate_required_fields,
@@ -288,6 +288,10 @@ def process_message(
     LOG.info(f"total={enriched['total']}")
     LOG.info(f"running_total={stats.total + enriched['total']:.2f}")
 
+    print("ENRICHED:", {
+        "customer_tier": enriched["customer_tier"],
+        "is_international": enriched["is_international"]
+    })
     # Update running statistics with the new total.
     stats.update(enriched["total"])
     return enriched

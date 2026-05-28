@@ -103,16 +103,24 @@ def enrich_message(
     unit_price = float(row.get("unit_price", 0.0))
     region_id = str(row.get("region_id", ""))
 
+    currency_code = str(row.get("currency_code", "USD"))
+
     tax_rate = get_tax_rate(region_id, region_lookup)
     total_price = compute_total_price(quantity, unit_price)
     tax_amount = compute_tax_amount(total_price, tax_rate)
 
     total = round(total_price + tax_amount, 2)
+
     return {
         **row,
         "subtotal": total_price,
         "tax_amount": tax_amount,
         "total": total,
+        "is_international": currency_code != "USD",
+
+        "customer_tier": (
+            "high_value" if total_price >= 150 else "standard"
+        ),
     }
 
 
